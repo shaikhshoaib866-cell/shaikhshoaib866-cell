@@ -1,0 +1,2435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Soheb Bilal — hardware repair, AI, software and cinematic visual effects. An interactive space-themed profile.">
+  <meta property="og:title" content="Soheb Bilal | Hardware • AI • VFX">
+  <meta property="og:description" content="A futuristic interactive profile from Dubai, UAE.">
+  <title>Soheb Bilal | Galaxy Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050511;
+      --panel: rgba(13, 16, 39, 0.78);
+      --panel-strong: rgba(17, 20, 48, 0.94);
+      --line: rgba(127, 249, 255, 0.18);
+      --cyan: #7df9ff;
+      --blue: #68aaff;
+      --violet: #ad78ff;
+      --magenta: #f252ff;
+      --white: #f7f5ff;
+      --muted: #a8a9c8;
+      --green: #67ffd1;
+      --gold: #ffd782;
+      --shadow: 0 20px 70px rgba(0, 0, 0, 0.42);
+      --radius: 22px;
+      --max-width: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      background: var(--bg);
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 78% 6%, rgba(74, 30, 138, 0.2), transparent 36rem),
+        radial-gradient(ellipse at 12% 38%, rgba(14, 112, 160, 0.1), transparent 32rem),
+        linear-gradient(180deg, #050511 0%, #08091a 44%, #050511 100%);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    body.motion-paused *,
+    body.motion-paused *::before,
+    body.motion-paused *::after {
+      animation-play-state: paused !important;
+      scroll-behavior: auto !important;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    #starfield {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .space-wash {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(9, 10, 32, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(5, 5, 17, 0.08), rgba(5, 5, 17, 0.78));
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(127, 249, 255, 0.12);
+      background: rgba(5, 5, 17, 0.78);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(var(--max-width), calc(100% - 36px));
+      min-height: 68px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-orb {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(125, 249, 255, 0.58);
+      border-radius: 50%;
+      color: var(--cyan);
+      box-shadow: 0 0 20px rgba(125, 249, 255, 0.22), inset 0 0 13px rgba(125, 249, 255, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 24px);
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .motion-toggle {
+      padding: 9px 13px;
+      border: 1px solid rgba(173, 120, 255, 0.4);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(41, 25, 79, 0.5);
+      font: inherit;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+
+    .motion-toggle:hover {
+      border-color: var(--cyan);
+      background: rgba(41, 25, 79, 0.85);
+    }
+
+    main {
+      width: min(var(--max-width), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(780px, calc(100svh - 68px));
+      align-items: center;
+      grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
+      gap: 24px;
+      padding: 52px 0 70px;
+      isolation: isolate;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      max-width: 590px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 8px 13px;
+      border: 1px solid rgba(103, 255, 209, 0.25);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(16, 50, 49, 0.36);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 13px var(--green);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0;
+      color: var(--white);
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      font-weight: 800;
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+      text-shadow: 0 0 36px rgba(125, 249, 255, 0.16);
+    }
+
+    .hero h1 .name-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .hero h1 .name-line:last-child {
+      color: transparent;
+      background: linear-gradient(95deg, var(--cyan), #d8d8ff 46%, var(--violet) 82%, var(--magenta));
+      background-clip: text;
+      -webkit-background-clip: text;
+      filter: drop-shadow(0 0 19px rgba(173, 120, 255, 0.22));
+    }
+
+    .hero-subtitle {
+      max-width: 570px;
+      margin: 25px 0 0;
+      color: #d5d4ec;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+    }
+
+    .type-row {
+      min-height: 31px;
+      margin-top: 15px;
+      color: var(--cyan);
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(0.76rem, 1.2vw, 0.92rem);
+      letter-spacing: 0.08em;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 9px;
+      height: 1.05em;
+      margin-left: 5px;
+      vertical-align: -0.13em;
+      background: var(--cyan);
+      animation: blink 0.8s steps(2, start) infinite;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 47px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 17px;
+      border: 1px solid rgba(125, 249, 255, 0.35);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(14, 28, 53, 0.75);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 9px 26px rgba(125, 249, 255, 0.14);
+    }
+
+    .button.primary {
+      color: #06101a;
+      border-color: transparent;
+      background: linear-gradient(100deg, var(--cyan), #b6baff 55%, var(--violet));
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .meta-chip {
+      padding: 7px 11px;
+      border: 1px solid rgba(173, 120, 255, 0.19);
+      border-radius: 999px;
+      color: #d1cbea;
+      background: rgba(27, 18, 55, 0.55);
+      font-size: 0.78rem;
+    }
+
+    .cosmos-stage {
+      position: relative;
+      min-height: 590px;
+      overflow: visible;
+      perspective: 1000px;
+    }
+
+    .cosmos-haze {
+      position: absolute;
+      inset: 5% -5% 5% -5%;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 48% 50%, rgba(107, 51, 182, 0.22), transparent 38%),
+        radial-gradient(ellipse at 70% 44%, rgba(16, 147, 190, 0.12), transparent 42%);
+      filter: blur(22px);
+    }
+
+    .galaxy-wrap {
+      position: absolute;
+      top: 50%;
+      left: 43%;
+      width: min(77vw, 500px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 34px rgba(153, 92, 255, 0.25));
+    }
+
+    .galaxy-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      animation: galaxy-spin 72s linear infinite;
+      transform-origin: center;
+    }
+
+    .galaxy-aura {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 38%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.93) 0%, #fff1bb 9%, #ffb4f5 19%, rgba(165, 104, 255, 0.46) 38%, transparent 70%);
+      filter: blur(5px);
+      transform: translate(-50%, -50%);
+      animation: nucleus-pulse 4s ease-in-out infinite;
+    }
+
+    .galaxy-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 11%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, white 0 7%, #fff7db 20%, #ffd7ff 49%, rgba(168, 100, 255, 0.2) 100%);
+      box-shadow: 0 0 22px 11px rgba(242, 197, 255, 0.72), 0 0 88px 40px rgba(119, 91, 255, 0.5);
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 96%;
+      height: 34%;
+      border: 1px solid rgba(125, 249, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(-18deg);
+      box-shadow: 0 0 12px rgba(125, 249, 255, 0.08);
+    }
+
+    .orbit-ring.second {
+      width: 110%;
+      height: 47%;
+      border-color: rgba(242, 82, 255, 0.14);
+      transform: translate(-50%, -50%) rotate(24deg);
+    }
+
+    .galaxy-caption {
+      position: absolute;
+      right: 6%;
+      bottom: 9%;
+      color: rgba(210, 216, 255, 0.73);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .earth-system {
+      position: absolute;
+      z-index: 5;
+      top: 11%;
+      right: -2%;
+      width: 250px;
+      height: 250px;
+    }
+
+    .earth-glow {
+      position: absolute;
+      inset: 17%;
+      border-radius: 50%;
+      background: rgba(37, 135, 255, 0.2);
+      filter: blur(30px);
+      animation: earth-glow 5s ease-in-out infinite;
+    }
+
+    .earth-orbit {
+      position: absolute;
+      inset: -4%;
+      border: 1px solid rgba(125, 249, 255, 0.34);
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleY(0.63);
+      box-shadow: 0 0 15px rgba(125, 249, 255, 0.12);
+    }
+
+    .earth-orbit::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 116%;
+      height: 116%;
+      border: 1px dashed rgba(173, 120, 255, 0.22);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-50%, -50%);
+    }
+
+    .earth {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 58%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid rgba(194, 239, 255, 0.86);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #65b8e9 0 8%, #2477bc 34%, #12509a 67%, #081a49 100%);
+      box-shadow:
+        inset -22px -8px 28px rgba(0, 0, 0, 0.7),
+        inset 11px 4px 20px rgba(165, 232, 255, 0.32),
+        0 0 22px rgba(91, 187, 255, 0.65),
+        0 0 58px rgba(36, 117, 255, 0.25);
+      transform: translate(-50%, -50%);
+      animation: earth-rotation 26s linear infinite;
+    }
+
+    .earth-map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.92;
+    }
+
+    .earth-map path {
+      fill: #6fb889;
+      stroke: rgba(211, 255, 211, 0.44);
+      stroke-width: 1.3;
+    }
+
+    .earth::before {
+      position: absolute;
+      inset: -12% -35%;
+      border: 1px solid rgba(205, 246, 255, 0.28);
+      border-radius: 50%;
+      background: repeating-linear-gradient(165deg, transparent 0 19px, rgba(222, 250, 255, 0.07) 20px 22px, transparent 23px 36px);
+      content: "";
+      transform: rotate(-18deg);
+    }
+
+    .earth::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, transparent 32%, rgba(3, 7, 22, 0.18) 58%, rgba(2, 5, 15, 0.88) 100%);
+      content: "";
+    }
+
+    .satellite-orbit {
+      position: absolute;
+      inset: -24%;
+      border-radius: 50%;
+      animation: satellite-orbit 12s linear infinite;
+    }
+
+    .satellite {
+      position: absolute;
+      top: 49%;
+      right: -5px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(125, 249, 255, 0.5);
+      border-radius: 50%;
+      color: var(--cyan);
+      background: rgba(8, 15, 31, 0.9);
+      box-shadow: 0 0 18px rgba(125, 249, 255, 0.42);
+      font-size: 17px;
+    }
+
+    .satellite::before,
+    .satellite::after {
+      position: absolute;
+      width: 11px;
+      height: 6px;
+      border: 1px solid rgba(125, 249, 255, 0.82);
+      background: linear-gradient(90deg, #113d6a, #82eaff, #113d6a);
+      content: "";
+    }
+
+    .satellite::before {
+      left: -10px;
+    }
+
+    .satellite::after {
+      right: -10px;
+    }
+
+    .satellite-label {
+      position: absolute;
+      right: -2%;
+      bottom: -11%;
+      color: rgba(125, 249, 255, 0.76);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .floating-data {
+      position: absolute;
+      z-index: 6;
+      padding: 9px 12px;
+      border: 1px solid rgba(125, 249, 255, 0.17);
+      border-radius: 12px;
+      color: #dcdcff;
+      background: rgba(8, 10, 28, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(8px);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .floating-data.one {
+      top: 18%;
+      left: 1%;
+    }
+
+    .floating-data.two {
+      right: 1%;
+      bottom: 20%;
+      animation-delay: -2.1s;
+    }
+
+    .floating-data.three {
+      bottom: 4%;
+      left: 13%;
+      animation-delay: -3.5s;
+    }
+
+    .section {
+      position: relative;
+      padding: 86px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      gap: 22px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--cyan);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      margin: 0;
+      color: var(--white);
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.75rem);
+      line-height: 1.15;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      margin: 13px 0 0;
+      color: var(--muted);
+    }
+
+    .section-index {
+      color: rgba(173, 120, 255, 0.62);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+    }
+
+    .glass-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(16, 20, 46, 0.86), rgba(9, 10, 27, 0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .about-copy,
+    .about-facts {
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .about-copy p {
+      margin: 0 0 16px;
+      color: #d3d3e8;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 13px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fact-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: start;
+      gap: 12px;
+      color: #d4d5ec;
+    }
+
+    .fact-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(173, 120, 255, 0.25);
+      border-radius: 10px;
+      color: var(--cyan);
+      background: rgba(70, 43, 119, 0.25);
+    }
+
+    .fact-list strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.91rem;
+    }
+
+    .fact-list span:last-child {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .mission-strip {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 15px 15px 0;
+      color: #e6e4ff;
+      background: linear-gradient(90deg, rgba(31, 52, 94, 0.5), rgba(33, 19, 65, 0.3));
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(0.82rem, 1.5vw, 1rem);
+      letter-spacing: 0.04em;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      position: relative;
+      min-height: 240px;
+      overflow: hidden;
+      padding: 25px;
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(125, 249, 255, 0.45);
+    }
+
+    .work-card::after {
+      position: absolute;
+      right: -50px;
+      bottom: -75px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(111, 77, 211, 0.19), transparent 70%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .work-icon {
+      display: grid;
+      width: 47px;
+      height: 47px;
+      place-items: center;
+      border: 1px solid rgba(125, 249, 255, 0.22);
+      border-radius: 15px;
+      color: var(--cyan);
+      background: rgba(13, 43, 60, 0.55);
+      font-size: 1.35rem;
+    }
+
+    .work-card h3 {
+      margin: 18px 0 8px;
+      color: var(--white);
+      font-family: Orbitron, sans-serif;
+      font-size: 1rem;
+    }
+
+    .work-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .tool-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border: 1px solid rgba(173, 120, 255, 0.2);
+      border-radius: 12px;
+      color: #e5e3f7;
+      background: rgba(19, 18, 42, 0.7);
+      font-size: 0.83rem;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .tool-badge:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 249, 255, 0.55);
+      background: rgba(22, 33, 61, 0.86);
+    }
+
+    .tool-badge img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .logo-wall {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .logo-tile {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgba(127, 249, 255, 0.13);
+      border-radius: 15px;
+      background: rgba(12, 15, 35, 0.76);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .logo-tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(173, 120, 255, 0.52);
+    }
+
+    .logo-tile img {
+      max-width: 100%;
+      max-height: 40px;
+      object-fit: contain;
+    }
+
+    .logo-tile span {
+      color: #d8d7ed;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: 0.84fr 1.16fr;
+      gap: 20px;
+    }
+
+    .project-summary,
+    .project-flow {
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .project-tag {
+      display: inline-flex;
+      margin-bottom: 16px;
+      padding: 6px 10px;
+      border: 1px solid rgba(242, 82, 255, 0.3);
+      border-radius: 999px;
+      color: #f3c2ff;
+      background: rgba(68, 25, 83, 0.34);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .project-summary h3 {
+      margin: 0 0 12px;
+      color: var(--white);
+      font-family: Orbitron, sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .project-summary p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .project-points {
+      display: grid;
+      gap: 9px;
+      margin: 16px 0 0;
+      padding: 0;
+      color: #dad9ee;
+      font-size: 0.88rem;
+      list-style: none;
+    }
+
+    .project-points li::before {
+      margin-right: 9px;
+      color: var(--cyan);
+      content: "✦";
+    }
+
+    .flow-title {
+      margin: 0 0 20px;
+      color: #e7e6fa;
+      font-family: Orbitron, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .flow-step {
+      position: relative;
+      display: flex;
+      min-height: 112px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 6px;
+      border: 1px solid rgba(125, 249, 255, 0.16);
+      border-radius: 14px;
+      color: #e6e5fa;
+      background: rgba(15, 24, 50, 0.7);
+      text-align: center;
+      font-size: 0.72rem;
+    }
+
+    .flow-step .step-icon {
+      color: var(--cyan);
+      font-size: 1.45rem;
+    }
+
+    .flow-step:not(:last-child)::after {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      right: -12px;
+      color: var(--violet);
+      content: "›";
+      font-size: 1.2rem;
+      transform: translateY(-50%);
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .learning-item {
+      padding: 20px;
+    }
+
+    .learning-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      gap: 12px;
+    }
+
+    .learning-head strong {
+      color: #eeeaff;
+      font-size: 0.94rem;
+    }
+
+    .learning-head span {
+      color: var(--cyan);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .learning-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .roadmap-note {
+      margin: 0 0 18px;
+      color: #b9b5d4;
+      font-size: 0.82rem;
+    }
+
+    .roadmap-track {
+      position: relative;
+      height: 40px;
+      margin: 18px 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(125, 249, 255, 0.1), rgba(199, 125, 255, 0.13));
+    }
+
+    .roadmap-track::before {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      border-top: 1px dashed rgba(125, 249, 255, 0.65);
+      content: "";
+    }
+
+    .roadmap-satellite {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 0;
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(125, 249, 255, 0.7);
+      border-radius: 50%;
+      color: var(--cyan);
+      background: #090a1c;
+      box-shadow: 0 0 18px rgba(125, 249, 255, 0.48);
+      animation: roadmap-flight 14s ease-in-out infinite alternate;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .roadmap-stop {
+      position: relative;
+      min-height: 164px;
+      padding: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(125, 249, 255, 0.15);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(15, 19, 44, 0.9), rgba(35, 17, 60, 0.56));
+    }
+
+    .roadmap-stop::after {
+      position: absolute;
+      right: -16px;
+      bottom: -23px;
+      width: 78px;
+      height: 78px;
+      border: 1px solid rgba(199, 125, 255, 0.18);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .roadmap-stop .route-number {
+      color: var(--cyan);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+    }
+
+    .roadmap-stop h3 {
+      margin: 10px 0 7px;
+      color: #eeeaff;
+      font-size: 0.94rem;
+    }
+
+    .roadmap-stop p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .roadmap-stop .route-status {
+      display: inline-block;
+      margin-top: 12px;
+      color: #d7bdff;
+      font-family: Orbitron, sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .principle {
+      padding: 19px;
+      border-top: 1px solid rgba(125, 249, 255, 0.42);
+      border-radius: 0 0 14px 14px;
+      color: #dddbf0;
+      background: linear-gradient(180deg, rgba(19, 27, 56, 0.5), rgba(10, 12, 30, 0.56));
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--cyan);
+      font-family: Orbitron, sans-serif;
+      font-size: 0.78rem;
+    }
+
+    .principle span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+    }
+
+    .contact-panel::before {
+      position: absolute;
+      inset: -50% 15% auto;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(114, 67, 212, 0.2), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .contact-panel h2,
+    .contact-panel p,
+    .contact-links {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-panel p {
+      max-width: 680px;
+      margin: 15px auto 24px;
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+    }
+
+    .contact-links .button {
+      min-height: 43px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+    }
+
+    .footer {
+      padding: 36px 0 42px;
+      color: #8f91b0;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .footer strong {
+      color: #cac8e2;
+    }
+
+    .footer-line {
+      width: min(460px, 90%);
+      height: 1px;
+      margin: 0 auto 22px;
+      background: linear-gradient(90deg, transparent, rgba(125, 249, 255, 0.55), rgba(173, 120, 255, 0.55), transparent);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes galaxy-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes earth-rotation {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes satellite-orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes roadmap-flight {
+      0% { left: 0%; transform: translate(-50%, -50%) rotate(0deg); }
+      100% { left: 100%; transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes nucleus-pulse {
+      0%, 100% { opacity: 0.82; transform: translate(-50%, -50%) scale(0.92); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    @keyframes earth-glow {
+      0%, 100% { opacity: 0.52; transform: scale(0.92); }
+      50% { opacity: 0.9; transform: scale(1.13); }
+    }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -11px; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.58; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+      }
+
+      .cosmos-stage {
+        min-height: 490px;
+      }
+
+      .earth-system {
+        right: -1%;
+        width: 205px;
+        height: 205px;
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .logo-wall {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .roadmap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-wrap {
+        width: min(var(--max-width), calc(100% - 26px));
+        min-height: 62px;
+      }
+
+      .brand-mark {
+        font-size: 0.7rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      main {
+        width: min(var(--max-width), calc(100% - 28px));
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 56px 0 34px;
+      }
+
+      .hero-copy {
+        z-index: 5;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.3rem, 17vw, 5.8rem);
+      }
+
+      .cosmos-stage {
+        min-height: 440px;
+        margin-top: -6px;
+        overflow: clip;
+      }
+
+      .galaxy-wrap {
+        left: 48%;
+        width: min(94vw, 430px);
+      }
+
+      .earth-system {
+        top: 8%;
+        right: 1%;
+        width: 165px;
+        height: 165px;
+      }
+
+      .floating-data.one {
+        top: 10%;
+        left: -1%;
+      }
+
+      .floating-data.two {
+        right: 0;
+        bottom: 15%;
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .section-heading {
+        align-items: start;
+      }
+
+      .section-index {
+        display: none;
+      }
+
+      .about-grid,
+      .project-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card {
+        min-height: 0;
+      }
+
+      .logo-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .logo-tile {
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 6px;
+        text-align: center;
+      }
+
+      .logo-tile img,
+      .logo-tile span {
+        max-width: 100%;
+      }
+
+      .logo-tile span {
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+
+      .flow-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-step {
+        min-height: 70px;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 12px 16px;
+        text-align: left;
+      }
+
+      .flow-step:not(:last-child)::after {
+        top: auto;
+        right: 50%;
+        bottom: -18px;
+        transform: translateX(50%) rotate(90deg);
+      }
+
+      .learning-grid,
+      .roadmap-grid,
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-mark span:last-child {
+        letter-spacing: 0.06em;
+      }
+
+      .motion-toggle {
+        padding: 8px 10px;
+        font-size: 0.7rem;
+      }
+
+      .hero h1 {
+        font-size: 3.15rem;
+      }
+
+      .hero-actions .button {
+        flex: 1 1 100%;
+      }
+
+      .cosmos-stage {
+        min-height: 360px;
+      }
+
+      .earth-system {
+        width: 135px;
+        height: 135px;
+      }
+
+      .floating-data {
+        font-size: 0.5rem;
+      }
+
+      .logo-tile {
+        min-height: 67px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* GitHub dark theme, matching the user's profile screenshot. */
+    :root {
+      --bg: #0d1117;
+      --panel: rgba(22, 27, 34, 0.96);
+      --panel-strong: #161b22;
+      --line: #30363d;
+      --cyan: #58a6ff;
+      --blue: #2f81f7;
+      --violet: #8b949e;
+      --magenta: #79c0ff;
+      --white: #e6edf3;
+      --muted: #8b949e;
+      --green: #3fb950;
+      --gold: #d29922;
+      --shadow: 0 8px 24px rgba(1, 4, 9, 0.38);
+      --radius: 8px;
+    }
+
+    body {
+      color: #e6edf3;
+      background: #0d1117;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    .space-wash {
+      background: linear-gradient(180deg, rgba(13, 17, 23, 0.04), rgba(13, 17, 23, 0.72));
+    }
+
+    .site-header {
+      border-bottom-color: #30363d;
+      background: rgba(13, 17, 23, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-mark,
+    .eyebrow,
+    .hero h1,
+    .type-row,
+    .motion-toggle,
+    .section-kicker,
+    .section-index,
+    .section-heading h2,
+    .mission-strip,
+    .work-card h3,
+    .project-summary h3,
+    .flow-title,
+    .learning-head span,
+    .roadmap-stop .route-number,
+    .roadmap-stop .route-status {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      letter-spacing: normal;
+    }
+
+    .brand-orb {
+      border-color: #58a6ff;
+      box-shadow: none;
+    }
+
+    .nav-links a:hover {
+      color: #58a6ff;
+    }
+
+    .motion-toggle {
+      border-color: #30363d;
+      border-radius: 6px;
+      background: #21262d;
+    }
+
+    .motion-toggle:hover {
+      border-color: #58a6ff;
+      background: #30363d;
+    }
+
+    .hero {
+      min-height: 0;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 34px 0 56px;
+    }
+
+    .hero-copy {
+      grid-row: 2;
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      text-shadow: none;
+    }
+
+    .hero h1 .name-line {
+      display: inline;
+      white-space: normal;
+    }
+
+    .hero h1 .name-line:last-child::before {
+      content: " ";
+      white-space: pre;
+    }
+
+    .hero h1 .name-line:last-child {
+      color: #e6edf3;
+      background: none;
+      -webkit-text-fill-color: #e6edf3;
+      filter: none;
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      color: #8b949e;
+    }
+
+    .eyebrow {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #3fb950;
+      background: #161b22;
+    }
+
+    .type-row {
+      color: #58a6ff;
+    }
+
+    .button {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #e6edf3;
+      background: #21262d;
+    }
+
+    .button:hover {
+      border-color: #58a6ff;
+      box-shadow: none;
+    }
+
+    .button.primary {
+      color: #fff;
+      border-color: #1f6feb;
+      background: #1f6feb;
+    }
+
+    .button.primary:hover {
+      background: #388bfd;
+    }
+
+    .meta-chip {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      background: #161b22;
+    }
+
+    .cosmos-stage {
+      grid-row: 1;
+      min-height: 0;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      perspective: none;
+    }
+
+    .cosmos-stage > :not(.github-space-banner) {
+      display: none !important;
+    }
+
+    .github-space-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 571;
+      min-height: 230px;
+      max-height: 570px;
+      overflow: hidden;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      background: #010409;
+      isolation: isolate;
+    }
+
+    .github-space-banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.88) saturate(0.88);
+    }
+
+    .github-space-banner::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(1, 4, 9, 0.08), transparent 54%, rgba(1, 4, 9, 0.62));
+      content: "";
+      pointer-events: none;
+    }
+
+    .github-banner-label {
+      position: absolute;
+      z-index: 2;
+      bottom: 18px;
+      left: 20px;
+      padding: 6px 10px;
+      border: 1px solid rgba(230, 237, 243, 0.28);
+      border-radius: 6px;
+      color: #e6edf3;
+      background: rgba(13, 17, 23, 0.78);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .github-banner-orbit {
+      position: absolute;
+      z-index: 2;
+      inset: 14% 6% 18% 38%;
+      border: 1px solid rgba(88, 166, 255, 0.48);
+      border-radius: 50%;
+      transform: rotate(-18deg) scaleY(0.58);
+      animation: profile-banner-orbit 18s linear infinite;
+      pointer-events: none;
+    }
+
+    .github-banner-satellite {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid #58a6ff;
+      border-radius: 50%;
+      color: #e6edf3;
+      background: #0d1117;
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.48);
+      font-size: 0.8rem;
+    }
+
+    .github-banner-satellite::before,
+    .github-banner-satellite::after {
+      position: absolute;
+      top: 10px;
+      width: 8px;
+      height: 5px;
+      border: 1px solid #58a6ff;
+      background: #21262d;
+      content: "";
+    }
+
+    .github-banner-satellite::before { left: -9px; }
+    .github-banner-satellite::after { right: -9px; }
+
+    @keyframes profile-banner-orbit {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    .section {
+      border-bottom: 1px solid #21262d;
+    }
+
+    .section-kicker,
+    .section-index {
+      color: #58a6ff;
+    }
+
+    .section-heading h2 {
+      color: #e6edf3;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .section-intro,
+    .about-copy p,
+    .fact-list li,
+    .project-points,
+    .roadmap-note {
+      color: #8b949e;
+    }
+
+    .glass-card,
+    .roadmap-stop {
+      border-color: #30363d;
+      border-radius: 8px;
+      background: #161b22;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .work-card::after,
+    .roadmap-stop::after {
+      display: none;
+    }
+
+    .work-card:hover,
+    .logo-tile:hover {
+      border-color: #58a6ff;
+    }
+
+    .work-icon,
+    .fact-icon {
+      border-color: #30363d;
+      border-radius: 8px;
+      color: #58a6ff;
+      background: #0d1117;
+    }
+
+    .work-card h3,
+    .project-summary h3,
+    .flow-title,
+    .learning-head strong,
+    .roadmap-stop h3 {
+      color: #e6edf3;
+    }
+
+    .tool-badge,
+    .logo-tile,
+    .flow-step {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      background: #161b22;
+    }
+
+    .logo-tile span {
+      color: #c9d1d9;
+    }
+
+    .tool-badge:hover {
+      border-color: #58a6ff;
+      background: #21262d;
+    }
+
+    .project-tag {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #58a6ff;
+      background: #161b22;
+    }
+
+    .project-points li::before,
+    .flow-step .step-icon,
+    .learning-head span,
+    .roadmap-stop .route-number,
+    .roadmap-stop .route-status {
+      color: #58a6ff;
+    }
+
+    .mission-strip {
+      border-left-color: #58a6ff;
+      border-radius: 0 6px 6px 0;
+      color: #c9d1d9;
+      background: #161b22;
+    }
+
+    .roadmap-track {
+      background: #161b22;
+    }
+
+    .roadmap-track::before {
+      border-top-color: rgba(88, 166, 255, 0.62);
+    }
+
+    .roadmap-satellite {
+      border-color: #58a6ff;
+      border-radius: 6px;
+      color: #e6edf3;
+      background: #0d1117;
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.38);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        gap: 20px;
+        padding-top: 22px;
+      }
+
+      .github-space-banner {
+        min-height: 210px;
+      }
+
+      .github-banner-label {
+        bottom: 10px;
+        left: 10px;
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="space-wash" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand-mark" href="#top" aria-label="Soheb Bilal home">
+        <span class="brand-orb">✦</span>
+        <span>SOHEB BILAL</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Focus</a>
+        <a href="#project">Project</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#learning">Roadmap</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">Pause motion</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> Open to work · Dubai, UAE</div>
+        <h1 id="hero-title"><span class="name-line">SOHEB</span><span class="name-line">BILAL</span></h1>
+        <p class="hero-subtitle">Hardware repair enthusiast, AI learner, and visual creator. I explore the place where real-world devices, intelligent software, and cinematic ideas meet.</p>
+        <div class="type-row"><span id="typewriter">I FIX WHAT OTHERS REPLACE</span><span class="type-cursor" aria-hidden="true"></span></div>
+        <div class="hero-actions">
+          <a class="button primary" href="#project"><span aria-hidden="true">✦</span> Explore GuardVoice AI</a>
+          <a class="button" href="#contact"><span aria-hidden="true">↗</span> Let's connect</a>
+        </div>
+        <div class="hero-meta" aria-label="Profile highlights">
+          <span class="meta-chip">⌁ Chip-level repair</span>
+          <span class="meta-chip">◉ Voice-first AI</span>
+          <span class="meta-chip">✧ Cinematic VFX</span>
+        </div>
+      </div>
+
+      <div class="cosmos-stage" aria-label="Animated illustration of a rotating galaxy, Earth and satellite">
+        <div class="github-space-banner">
+          <img src="./space-profile-animation.gif" alt="Animated Milky Way galaxy with a bright core, stars, and Earth" />
+          <span class="github-banner-label">✦ MILKY WAY · EARTH ORBIT</span>
+          <span class="github-banner-orbit" aria-hidden="true"><span class="github-banner-satellite">✦</span></span>
+        </div>
+        <div class="cosmos-haze"></div>
+        <div class="galaxy-wrap" aria-hidden="true">
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring second"></div>
+          <svg class="galaxy-svg" viewBox="0 0 600 600" role="img" aria-label="Rotating spiral galaxy">
+            <defs>
+              <radialGradient id="galaxyGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8dd" stop-opacity="1" />
+                <stop offset="8%" stop-color="#ffc9ff" stop-opacity="0.98" />
+                <stop offset="22%" stop-color="#bd8bff" stop-opacity="0.74" />
+                <stop offset="54%" stop-color="#566dff" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#09081c" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="armA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4c8" stop-opacity="0.96" />
+                <stop offset="30%" stop-color="#f66eff" stop-opacity="0.82" />
+                <stop offset="70%" stop-color="#66ceff" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#8161ff" stop-opacity="0.04" />
+              </linearGradient>
+              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <circle cx="300" cy="300" r="292" fill="url(#galaxyGlow)" opacity="0.72" />
+            <g id="spiralArms" fill="none" stroke="url(#armA)" stroke-linecap="round" filter="url(#softGlow)"></g>
+            <g id="armStars" fill="#ffffff"></g>
+          </svg>
+          <div class="galaxy-aura"></div>
+          <div class="galaxy-core"></div>
+          <span class="galaxy-caption">Milky Way · Core active</span>
+        </div>
+
+        <div class="earth-system" aria-hidden="true">
+          <div class="earth-glow"></div>
+          <div class="earth-orbit"></div>
+          <div class="satellite-orbit"><div class="satellite">✦</div></div>
+          <div class="earth">
+            <svg class="earth-map" viewBox="0 0 300 300" aria-hidden="true">
+              <path d="M43 83 60 58 82 47 94 60 88 77 102 86 96 102 83 112 77 130 62 136 54 123 45 117Z" />
+              <path d="M95 139 111 143 119 162 112 178 120 196 113 218 101 239 91 224 92 204 83 188 86 171 78 156Z" />
+              <path d="M137 76 151 66 169 72 176 88 165 99 154 94 147 106 132 99Z" />
+              <path d="M145 111 164 102 184 109 193 127 185 143 177 163 162 183 150 171 145 153 133 139Z" />
+              <path d="M172 69 194 57 222 64 242 82 236 100 218 105 205 96 189 103 178 91Z" />
+              <path d="M207 112 224 109 240 121 235 136 219 139 210 130Z" />
+              <path d="M212 169 230 163 245 174 240 191 222 197 210 185Z" />
+              <path d="M250 208 259 203 266 211 261 221 252 219Z" />
+            </svg>
+          </div>
+          <span class="satellite-label">EARTH · ORBITAL LINK</span>
+        </div>
+
+        <div class="floating-data one">SECTOR 07 · NEBULA</div>
+        <div class="floating-data two">SIGNAL: CONNECTED</div>
+        <div class="floating-data three">HARDWARE × INTELLIGENCE</div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / Mission profile</p>
+          <h2 id="about-title">Welcome to my space</h2>
+          <p class="section-intro">A practical mind for repair, a curious mind for technology, and a creative eye for visual storytelling.</p>
+        </div>
+        <span class="section-index">PROFILE 001</span>
+      </div>
+      <div class="about-grid">
+        <article class="glass-card about-copy">
+          <p>Hi, I'm <strong>Soheb Bilal</strong>, based in <strong>Dubai, UAE</strong>. I enjoy understanding how technology works and solving problems at more than one level—from a circuit board to an AI-assisted idea.</p>
+          <p>My work and learning interests span chip-level device repair, voice-first AI concepts, software foundations, and cinematic editing. I like connecting these disciplines and exploring how they can make useful things for people.</p>
+          <p>This page is my digital workshop: part profile, part learning log, and part showcase of the ideas I want to develop next.</p>
+        </article>
+        <aside class="glass-card about-facts" aria-label="Profile details">
+          <ul class="fact-list">
+            <li><span class="fact-icon">⌖</span><span><strong>Base</strong><span>Dubai, United Arab Emirates</span></span></li>
+            <li><span class="fact-icon">⌁</span><span><strong>Hardware</strong><span>Board-level repair and diagnostics</span></span></li>
+            <li><span class="fact-icon">◉</span><span><strong>AI concept</strong><span>GuardVoice AI, voice-first safety assistant</span></span></li>
+            <li><span class="fact-icon">✧</span><span><strong>Creative work</strong><span>VFX, editing, color, and motion</span></span></li>
+            <li><span class="fact-icon">↗</span><span><strong>Availability</strong><span>Open to work and collaborations</span></span></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="mission-strip">Hardware + Software + AI + VFX = new ways to solve problems.</div>
+    </section>
+
+    <section class="section reveal" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / Areas of exploration</p>
+          <h2 id="work-title">What I work on</h2>
+          <p class="section-intro">Four connected orbits, each helping me learn how to build more useful and memorable work.</p>
+        </div>
+        <span class="section-index">SKILL ORBITS</span>
+      </div>
+      <div class="work-grid">
+        <article class="glass-card work-card">
+          <span class="work-icon" aria-hidden="true">⌁</span>
+          <h3>Hardware repair</h3>
+          <p>Chip-level troubleshooting, micro-soldering, motherboard diagnostics, power ICs, memory ICs, and practical device repair.</p>
+        </article>
+        <article class="glass-card work-card">
+          <span class="work-icon" aria-hidden="true">◉</span>
+          <h3>Artificial intelligence</h3>
+          <p>Exploring voice-first AI, agentic systems, practical automation ideas, and the GuardVoice AI concept.</p>
+        </article>
+        <article class="glass-card work-card">
+          <span class="work-icon" aria-hidden="true">⌘</span>
+          <h3>Software learning</h3>
+          <p>Building foundations in Python, JavaScript, web development, Git, connected devices, and cloud tools.</p>
+        </article>
+        <article class="glass-card work-card">
+          <span class="work-icon" aria-hidden="true">✧</span>
+          <h3>Visual effects</h3>
+          <p>Cinematic reels, editing, motion graphics, color grading, glitch and glow effects, and 3D exploration.</p>
+        </article>
+        <article class="glass-card work-card">
+          <span class="work-icon" aria-hidden="true">▣</span>
+          <h3>Devices & systems</h3>
+          <p>Phones, laptops, MacBooks, Android devices, classic Nokia models, Linux, Windows, servers, and CCTV.</p>
+        </article>
+        <article class="glass-card work-card">
+          <span class="work-icon" aria-hidden="true">✦</span>
+          <h3>Creative collaboration</h3>
+          <p>Combining practical technology skills with clear communication, visual ideas, and projects that solve real needs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="project" aria-labelledby="project-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">03 / Featured concept</p>
+          <h2 id="project-title">GuardVoice AI</h2>
+          <p class="section-intro">A work-in-progress voice-first safety assistant concept. The goal is to help people draft clearer incident reports, with a human reviewing before any alert is sent.</p>
+        </div>
+        <span class="section-index">PROJECT GV-01</span>
+      </div>
+      <div class="project-layout">
+        <article class="glass-card project-summary">
+          <span class="project-tag">In progress · Concept build</span>
+          <h3>Speak clearly. Respond sooner.</h3>
+          <p>A worker could describe an issue by voice. The concept explores turning that report into an editable draft with useful context—then letting the person review and confirm it before any notification.</p>
+          <ul class="project-points">
+            <li>Voice capture and a clear consent step</li>
+            <li>Transcription with a review-and-correct stage</li>
+            <li>Organized incident, location, and time fields</li>
+            <li>Human confirmation before a proposed alert</li>
+            <li>Future study: accessibility, languages, and privacy</li>
+          </ul>
+          <p class="roadmap-note"><strong>Current status:</strong> Concept in progress. This is not a live emergency service or deployed safety system.</p>
+        </article>
+        <article class="glass-card project-flow">
+          <h3 class="flow-title">A possible report flow</h3>
+          <div class="flow-steps" aria-label="Voice report, AI draft, details organized, person reviews, alert only if confirmed">
+            <div class="flow-step"><span class="step-icon">🎙</span><span>Voice report</span></div>
+            <div class="flow-step"><span class="step-icon">◉</span><span>AI draft</span></div>
+            <div class="flow-step"><span class="step-icon">⌖</span><span>Details organized</span></div>
+            <div class="flow-step"><span class="step-icon">✓</span><span>Person reviews</span></div>
+            <div class="flow-step"><span class="step-icon">⚡</span><span>Alert if confirmed</span></div>
+          </div>
+          <p class="section-intro">Example: “There is a problem at Gate 2.” A future prototype could draft a message with the location and time, then ask the reporter to check and confirm it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">04 / Recognizable tools</p>
+          <h2 id="toolkit-title">Technology & equipment</h2>
+          <p class="section-intro">A visual toolkit wall for the devices, platforms, software, and creative tools I use or am learning.</p>
+        </div>
+        <span class="section-index">TOOL BAY</span>
+      </div>
+
+      <h3 class="flow-title">Devices, platforms & chip makers</h3>
+      <div class="logo-wall">
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Samsung-1428A0?style=for-the-badge&logo=samsung&logoColor=white" alt="Samsung logo"><span>Samsung</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=black" alt="Android logo"><span>Android</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Apple-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Apple logo"><span>MacBook</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Nokia-124191?style=for-the-badge&logo=nokia&logoColor=white" alt="Nokia logo"><span>Nokia</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/SanDisk-E60012?style=for-the-badge&logo=sandisk&logoColor=white" alt="SanDisk logo"><span>Memory</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Arduino-00878F?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino logo"><span>Arduino</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Raspberry_Pi-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Raspberry Pi logo"><span>Raspberry Pi</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux logo"><span>Linux</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows logo"><span>Windows</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/CCTV-18233A?style=for-the-badge&logo=security&logoColor=white" alt="CCTV systems badge"><span>CCTV & servers</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Qualcomm-3253DC?style=for-the-badge&logo=qualcomm&logoColor=white" alt="Qualcomm logo"><span>Qualcomm</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/MediaTek-EC6A06?style=for-the-badge&logo=mediatek&logoColor=white" alt="MediaTek logo"><span>MediaTek</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Intel-0071C5?style=for-the-badge&logo=intel&logoColor=white" alt="Intel logo"><span>Intel</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/AMD-ED1C24?style=for-the-badge&logo=amd&logoColor=white" alt="AMD logo"><span>AMD</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/NVIDIA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="NVIDIA logo"><span>NVIDIA</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Micron-4A154B?style=for-the-badge&logo=micron&logoColor=white" alt="Micron logo"><span>Micron memory</span></div>
+      </div>
+
+      <h3 class="flow-title" style="margin-top:34px">Phone ICs & board-level topics</h3>
+      <p class="section-intro">Component families I study or troubleshoot around—badges describe repair topics, not specific completed repairs.</p>
+      <div class="tool-cloud">
+        <span class="tool-badge">▣ SoC / application processor</span>
+        <span class="tool-badge">◉ Power IC / PMIC</span>
+        <span class="tool-badge">▤ UFS & eMMC storage</span>
+        <span class="tool-badge">▥ NAND flash & DRAM</span>
+        <span class="tool-badge">⌁ RF & baseband</span>
+        <span class="tool-badge">ϟ Charging & USB circuits</span>
+        <span class="tool-badge">⌬ BGA & micro-soldering</span>
+        <span class="tool-badge">⌖ Schematics & boardviews</span>
+        <span class="tool-badge">◌ Short-circuit diagnosis</span>
+        <span class="tool-badge">⌁ Thermal inspection</span>
+      </div>
+
+      <h3 class="flow-title" style="margin-top:34px">Repair bench & engineering tool categories</h3>
+      <p class="section-intro">Bench-tool badges are visual references to common repair equipment; they do not claim that every item is personally owned.</p>
+      <div class="tool-cloud">
+        <span class="tool-badge">⌁ Micro-soldering</span>
+        <span class="tool-badge">▣ Motherboard diagnostics</span>
+        <span class="tool-badge">◉ Power IC repair</span>
+        <span class="tool-badge">▤ Memory IC work</span>
+        <span class="tool-badge">⌖ Device troubleshooting</span>
+        <span class="tool-badge">⚙ Hardware setup</span>
+        <span class="tool-badge">⌘ Arduino projects</span>
+        <span class="tool-badge">⌬ Raspberry Pi</span>
+        <span class="tool-badge">⌁ Digital multimeter</span>
+        <span class="tool-badge">ϟ DC bench power supply</span>
+        <span class="tool-badge">♨ Hot-air rework station</span>
+        <span class="tool-badge">⌑ Soldering station</span>
+        <span class="tool-badge">◎ Inspection microscope</span>
+        <span class="tool-badge">▦ ESD-safe workspace</span>
+        <span class="tool-badge">⌖ Board holder & fine tweezers</span>
+        <span class="tool-badge">◍ USB microscope / thermal camera</span>
+      </div>
+
+      <h3 class="flow-title" style="margin-top:34px">Development, AI & cloud</h3>
+      <div class="logo-wall">
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=python" alt="Python logo"><span>Python</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=js" alt="JavaScript logo"><span>JavaScript</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=html" alt="HTML logo"><span>HTML</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=css" alt="CSS logo"><span>CSS</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=react" alt="React logo"><span>React</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js logo"><span>Node.js</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=git" alt="Git logo"><span>Git</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=github" alt="GitHub logo"><span>GitHub</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=docker" alt="Docker logo"><span>Docker</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=mysql" alt="MySQL logo"><span>MySQL</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=mongodb" alt="MongoDB logo"><span>MongoDB</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=aws" alt="AWS logo"><span>AWS</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=azure" alt="Azure logo"><span>Azure</span></div>
+        <div class="logo-tile"><img src="https://skillicons.dev/icons?i=vscode" alt="Visual Studio Code logo"><span>VS Code</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="ChatGPT logo"><span>ChatGPT / OpenAI</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Gemini_AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini logo"><span>Google Gemini</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/GitHub_Copilot-222222?style=for-the-badge&logo=githubcopilot&logoColor=white" alt="GitHub Copilot logo"><span>GitHub Copilot</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Agentic_AI-7B2CBF?style=for-the-badge&logo=openai&logoColor=white" alt="AI badge"><span>Agentic AI concepts</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Voice_AI-075985?style=for-the-badge&logo=googleassistant&logoColor=white" alt="Voice AI badge"><span>Voice AI concepts</span></div>
+      </div>
+
+      <h3 class="flow-title" style="margin-top:34px">Editing, design & visual effects</h3>
+      <div class="logo-wall">
+        <div class="logo-tile"><img src="https://img.shields.io/badge/After_Effects-9999FF?style=for-the-badge&logo=adobeaftereffects&logoColor=white" alt="After Effects logo"><span>After Effects</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Premiere_Pro-9999FF?style=for-the-badge&logo=adobepremierepro&logoColor=white" alt="Premiere Pro logo"><span>Premiere Pro</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Photoshop-31A8FF?style=for-the-badge&logo=adobephotoshop&logoColor=white" alt="Photoshop logo"><span>Photoshop</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Blender-E87D0D?style=for-the-badge&logo=blender&logoColor=white" alt="Blender logo"><span>Blender</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma logo"><span>Figma</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/CapCut-111111?style=for-the-badge&logo=capcut&logoColor=white" alt="CapCut logo"><span>CapCut</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Canva logo"><span>Canva</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/DaVinci_Resolve-233A51?style=for-the-badge&logo=davinciresolve&logoColor=white" alt="DaVinci Resolve logo"><span>DaVinci Resolve</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Cinematic_VFX-C77DFF?style=for-the-badge&logo=adobeaftereffects&logoColor=white" alt="Visual effects badge"><span>Cinematic VFX</span></div>
+        <div class="logo-tile"><img src="https://img.shields.io/badge/Motion_Graphics-7DF9FF?style=for-the-badge&logo=adobe&logoColor=black" alt="Motion graphics badge"><span>Motion graphics</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="learning" aria-labelledby="learning-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">05 / Learning trajectory</p>
+          <h2 id="learning-title">Next coordinates</h2>
+          <p class="section-intro">Skills grow through practice. These are active learning directions, not claims of expert-level mastery.</p>
+        </div>
+        <span class="section-index">LEARN · ADAPT · EVOLVE</span>
+      </div>
+      <p class="roadmap-note">Planned project route only: these are future learning milestones, not finished features or a released product.</p>
+      <div class="roadmap-track" role="img" aria-label="Animated satellite travelling along the planned project roadmap">
+        <span class="roadmap-satellite" aria-hidden="true">✦</span>
+      </div>
+      <div class="roadmap-grid">
+        <article class="roadmap-stop"><span class="route-number">01 / SIGNAL</span><h3>Define the need</h3><p>Clarify intended users, safety use cases, and what the concept must never claim.</p><span class="route-status">PLANNED</span></article>
+        <article class="roadmap-stop"><span class="route-number">02 / VOICE</span><h3>Map consent-first reporting</h3><p>Sketch record, transcribe, review, correct, and confirm steps for the reporter.</p><span class="route-status">PLANNED</span></article>
+        <article class="roadmap-stop"><span class="route-number">03 / PROTOTYPE</span><h3>Build a safe demo</h3><p>Explore a mobile-friendly sample flow with clearly labeled example data.</p><span class="route-status">PLANNED</span></article>
+        <article class="roadmap-stop"><span class="route-number">04 / INTELLIGENCE</span><h3>Organize the details</h3><p>Study how to draft incident, location, and time fields for human review.</p><span class="route-status">PLANNED</span></article>
+        <article class="roadmap-stop"><span class="route-number">05 / SAFEGUARDS</span><h3>Study privacy & access</h3><p>Learn data minimization, permissions, retention, accessibility, and failure handling.</p><span class="route-status">PLANNED</span></article>
+        <article class="roadmap-stop"><span class="route-number">06 / DOCUMENT</span><h3>Share a transparent demo</h3><p>Explain setup, limitations, tests, and what still needs learning before wider use.</p><span class="route-status">PLANNED</span></article>
+      </div>
+      <div class="learning-grid">
+        <article class="glass-card learning-item"><div class="learning-head"><strong>Python</strong><span>Learning</span></div><p>Build programming foundations and use small projects to practice problem-solving.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>Agentic AI</strong><span>Exploring</span></div><p>Understand agent workflows and look for practical, responsible use cases.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>GuardVoice AI</strong><span>Concept in progress</span></div><p>Break a voice-first safety idea into achievable design and development steps.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>Web development</strong><span>Building</span></div><p>Strengthen HTML, CSS, JavaScript, React, and GitHub project skills.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>Cloud technology</strong><span>Exploring</span></div><p>Learn the fundamentals of cloud platforms and connected services.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>Hardware diagnostics</strong><span>Practicing</span></div><p>Continue improving methodical troubleshooting and board-level repair.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>VFX & editing</strong><span>Creating</span></div><p>Use motion, color, and sound choices to make visual stories clearer.</p></article>
+        <article class="glass-card learning-item"><div class="learning-head"><strong>Communication</strong><span>Always improving</span></div><p>Share ideas and project progress in a way that is useful to others.</p></article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="principles" aria-labelledby="principles-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">06 / Operating principles</p>
+          <h2 id="principles-title">How I approach the work</h2>
+          <p class="section-intro">The habits behind the repair bench, the code editor, and the creative timeline.</p>
+        </div>
+        <span class="section-index">CORE VALUES</span>
+      </div>
+      <div class="principles-grid">
+        <div class="principle"><strong>Stay curious</strong><span>Ask how things work, then keep learning.</span></div>
+        <div class="principle"><strong>Diagnose first</strong><span>Understand a problem before choosing a fix.</span></div>
+        <div class="principle"><strong>Build with purpose</strong><span>Make tools that help with real needs.</span></div>
+        <div class="principle"><strong>Keep improving</strong><span>Use practice and feedback to grow.</span></div>
+        <div class="principle"><strong>Think creatively</strong><span>Connect technology with visual ideas.</span></div>
+        <div class="principle"><strong>Communicate clearly</strong><span>Make the work and its purpose understandable.</span></div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact" aria-labelledby="contact-title">
+      <div class="glass-card contact-panel">
+        <p class="section-kicker">07 / Open channel</p>
+        <h2 id="contact-title">Let's connect</h2>
+        <p>Have a device that needs attention, an AI idea to explore, or a creative project in mind? I am open to work, collaborations, and thoughtful technology projects.</p>
+        <div class="contact-links">
+          <a class="button primary" href="https://github.com/shaikhshoaib866-cell" target="_blank" rel="noreferrer">GitHub profile ↗</a>
+          <a class="button" href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a class="button" href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="button" href="mailto:YOUR_EMAIL">Email ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <p><strong>SOHEB BILAL</strong> · HARDWARE · AI · VFX</p>
+      <p>LEARN · ADAPT · CONNECT · EVOLVE</p>
+      <p>Designed as a personal learning and project showcase.</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("starfield");
+      const context = canvas.getContext("2d", { alpha: true });
+      const motionToggle = document.getElementById("motionToggle");
+      const typewriter = document.getElementById("typewriter");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const messages = [
+        "I FIX WHAT OTHERS REPLACE",
+        "HARDWARE MEETS INTELLIGENCE",
+        "BUILDING THE GUARDVOICE AI CONCEPT",
+        "CREATING CINEMATIC VISUAL STORIES"
+      ];
+
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+      let stars = [];
+      let shootingStars = [];
+      let frameHandle = 0;
+      let animationEnabled = !reducedMotion.matches;
+      let messageIndex = 0;
+      let characterIndex = 0;
+      let deleting = false;
+      let typeTimer = 0;
+
+      function buildSpiralGalaxy() {
+        const armsGroup = document.getElementById("spiralArms");
+        const starsGroup = document.getElementById("armStars");
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const armCount = 2;
+        const samples = 180;
+        const turns = Math.PI * 3.25;
+
+        for (let arm = 0; arm < armCount; arm += 1) {
+          let pathData = "";
+          const armOffset = (Math.PI * 2 * arm) / armCount;
+
+          for (let sample = 0; sample <= samples; sample += 1) {
+            const progress = sample / samples;
+            const angle = progress * turns + armOffset;
+            const spiralAngle = progress * turns;
+            const radius = 12 + 18.4 * spiralAngle;
+            const x = 300 + radius * Math.cos(angle);
+            const y = 300 + radius * Math.sin(angle);
+            pathData += `${sample === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)} `;
+          }
+
+          const armPath = document.createElementNS(svgNamespace, "path");
+          armPath.setAttribute("d", pathData.trim());
+          armPath.setAttribute("stroke-width", String(8 - arm * 0.6));
+          armPath.setAttribute("opacity", String(0.92 - arm * 0.09));
+          armsGroup.appendChild(armPath);
+
+          for (let point = 10; point < samples; point += 13) {
+            const progress = point / samples;
+            const angle = progress * turns + armOffset;
+            const spiralAngle = progress * turns;
+            const radius = 12 + 18.4 * spiralAngle;
+            const star = document.createElementNS(svgNamespace, "circle");
+            star.setAttribute("cx", String(300 + radius * Math.cos(angle)));
+            star.setAttribute("cy", String(300 + radius * Math.sin(angle)));
+            star.setAttribute("r", String(1.2 + Math.random() * 2.2));
+            star.setAttribute("opacity", String(0.45 + Math.random() * 0.5));
+            if ((point + arm) % 2 === 0) star.setAttribute("fill", "#aef5ff");
+            starsGroup.appendChild(star);
+          }
+        }
+      }
+
+      function makeStars() {
+        const count = Math.min(240, Math.floor((width * height) / 5200));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.25 + 0.2,
+          alpha: Math.random() * 0.62 + 0.18,
+          twinkle: Math.random() * 0.018 + 0.003,
+          phase: Math.random() * Math.PI * 2,
+          hue: Math.random() > 0.78 ? 190 : (Math.random() > 0.5 ? 258 : 0)
+        }));
+      }
+
+      function resizeCanvas() {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        makeStars();
+      }
+
+      function spawnShootingStar() {
+        if (!animationEnabled || Math.random() > 0.018) return;
+        const startX = Math.random() * width * 0.8;
+        const startY = Math.random() * height * 0.44;
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.random() * 5 + 3,
+          vy: Math.random() * 2 + 1,
+          life: 0,
+          maxLife: Math.random() * 34 + 24,
+          length: Math.random() * 75 + 50
+        });
+      }
+
+      function drawStars(time) {
+        context.clearRect(0, 0, width, height);
+        const timeSeconds = time * 0.001;
+
+        for (const star of stars) {
+          const twinkle = 0.58 + Math.sin(timeSeconds * (1 + star.twinkle * 35) + star.phase) * 0.34;
+          const alpha = animationEnabled ? star.alpha * twinkle : star.alpha * 0.86;
+          context.beginPath();
+          context.fillStyle = `hsla(${star.hue}, 92%, 88%, ${alpha})`;
+          context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        if (animationEnabled) spawnShootingStar();
+        shootingStars = shootingStars.filter((star) => star.life < star.maxLife);
+
+        for (const star of shootingStars) {
+          const progress = star.life / star.maxLife;
+          const opacity = Math.sin(progress * Math.PI);
+          const tailX = star.x - star.vx * star.length / 8;
+          const tailY = star.y - star.vy * star.length / 8;
+          const gradient = context.createLinearGradient(tailX, tailY, star.x, star.y);
+          gradient.addColorStop(0, "rgba(125,249,255,0)");
+          gradient.addColorStop(1, `rgba(222,250,255,${opacity})`);
+          context.beginPath();
+          context.strokeStyle = gradient;
+          context.lineWidth = 1.4;
+          context.moveTo(tailX, tailY);
+          context.lineTo(star.x, star.y);
+          context.stroke();
+          star.x += star.vx;
+          star.y += star.vy;
+          star.life += 1;
+        }
+      }
+
+      function renderFrame(time) {
+        drawStars(time);
+        if (animationEnabled) frameHandle = window.requestAnimationFrame(renderFrame);
+      }
+
+      function startStarAnimation() {
+        window.cancelAnimationFrame(frameHandle);
+        frameHandle = window.requestAnimationFrame(renderFrame);
+      }
+
+      function typeStep() {
+        if (!typewriter || !animationEnabled) return;
+        const currentMessage = messages[messageIndex];
+        if (!deleting) {
+          characterIndex += 1;
+          typewriter.textContent = currentMessage.slice(0, characterIndex);
+          if (characterIndex >= currentMessage.length) {
+            deleting = true;
+            typeTimer = window.setTimeout(typeStep, 1500);
+            return;
+          }
+          typeTimer = window.setTimeout(typeStep, 48);
+          return;
+        }
+
+        characterIndex -= 1;
+        typewriter.textContent = currentMessage.slice(0, Math.max(0, characterIndex));
+        if (characterIndex <= 0) {
+          deleting = false;
+          messageIndex = (messageIndex + 1) % messages.length;
+          typeTimer = window.setTimeout(typeStep, 420);
+          return;
+        }
+        typeTimer = window.setTimeout(typeStep, 25);
+      }
+
+      function setMotionState(enabled) {
+        animationEnabled = enabled;
+        document.body.classList.toggle("motion-paused", !enabled);
+        motionToggle.textContent = enabled ? "Pause motion" : "Resume motion";
+        motionToggle.setAttribute("aria-pressed", String(!enabled));
+        shootingStars = [];
+        if (enabled) {
+          startStarAnimation();
+          window.clearTimeout(typeTimer);
+          typeStep();
+        } else {
+          window.cancelAnimationFrame(frameHandle);
+          context.clearRect(0, 0, width, height);
+          window.clearTimeout(typeTimer);
+        }
+      }
+
+      function setUpReveal() {
+        const revealElements = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window) || reducedMotion.matches) {
+          revealElements.forEach((element) => element.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach((element) => observer.observe(element));
+      }
+
+      motionToggle.addEventListener("click", () => setMotionState(!animationEnabled));
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      reducedMotion.addEventListener?.("change", (event) => {
+        if (event.matches) setMotionState(false);
+      });
+
+      buildSpiralGalaxy();
+      resizeCanvas();
+      setUpReveal();
+      setMotionState(animationEnabled);
+    })();
+  </script>
+</body>
+</html>
