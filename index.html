@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050511">
+  <meta name="theme-color" content="#0d1117">
   <meta name="description" content="Soheb Bilal — hardware repair, AI, software and cinematic visual effects. An interactive space-themed profile.">
   <meta property="og:title" content="Soheb Bilal | Hardware • AI • VFX">
   <meta property="og:description" content="A futuristic interactive profile from Dubai, UAE.">
@@ -1417,6 +1417,398 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* GitHub dark theme, matching the user's profile screenshot. */
+    :root {
+      --bg: #0d1117;
+      --panel: rgba(22, 27, 34, 0.96);
+      --panel-strong: #161b22;
+      --line: #30363d;
+      --cyan: #58a6ff;
+      --blue: #2f81f7;
+      --violet: #8b949e;
+      --magenta: #79c0ff;
+      --white: #e6edf3;
+      --muted: #8b949e;
+      --green: #3fb950;
+      --gold: #d29922;
+      --shadow: 0 8px 24px rgba(1, 4, 9, 0.38);
+      --radius: 8px;
+    }
+
+    body {
+      color: #e6edf3;
+      background: #0d1117;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    .space-wash {
+      background: linear-gradient(180deg, rgba(13, 17, 23, 0.04), rgba(13, 17, 23, 0.72));
+    }
+
+    .site-header {
+      border-bottom-color: #30363d;
+      background: rgba(13, 17, 23, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand-mark,
+    .eyebrow,
+    .hero h1,
+    .type-row,
+    .motion-toggle,
+    .section-kicker,
+    .section-index,
+    .section-heading h2,
+    .mission-strip,
+    .work-card h3,
+    .project-summary h3,
+    .flow-title,
+    .learning-head span,
+    .roadmap-stop .route-number,
+    .roadmap-stop .route-status {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      letter-spacing: normal;
+    }
+
+    .brand-orb {
+      border-color: #58a6ff;
+      box-shadow: none;
+    }
+
+    .nav-links a:hover {
+      color: #58a6ff;
+    }
+
+    .motion-toggle {
+      border-color: #30363d;
+      border-radius: 6px;
+      background: #21262d;
+    }
+
+    .motion-toggle:hover {
+      border-color: #58a6ff;
+      background: #30363d;
+    }
+
+    .hero {
+      min-height: 0;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 34px 0 56px;
+    }
+
+    .hero-copy {
+      grid-row: 2;
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      text-shadow: none;
+    }
+
+    .hero h1 .name-line {
+      display: inline;
+      white-space: normal;
+    }
+
+    .hero h1 .name-line:last-child::before {
+      content: " ";
+      white-space: pre;
+    }
+
+    .hero h1 .name-line:last-child {
+      color: #e6edf3;
+      background: none;
+      -webkit-text-fill-color: #e6edf3;
+      filter: none;
+    }
+
+    .hero-subtitle {
+      max-width: 720px;
+      color: #8b949e;
+    }
+
+    .eyebrow {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #3fb950;
+      background: #161b22;
+    }
+
+    .type-row {
+      color: #58a6ff;
+    }
+
+    .button {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #e6edf3;
+      background: #21262d;
+    }
+
+    .button:hover {
+      border-color: #58a6ff;
+      box-shadow: none;
+    }
+
+    .button.primary {
+      color: #fff;
+      border-color: #1f6feb;
+      background: #1f6feb;
+    }
+
+    .button.primary:hover {
+      background: #388bfd;
+    }
+
+    .meta-chip {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      background: #161b22;
+    }
+
+    .cosmos-stage {
+      grid-row: 1;
+      min-height: 0;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      perspective: none;
+    }
+
+    .cosmos-stage > :not(.github-space-banner) {
+      display: none !important;
+    }
+
+    .github-space-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 571;
+      min-height: 230px;
+      max-height: 570px;
+      overflow: hidden;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      background: #010409;
+      isolation: isolate;
+    }
+
+    .github-space-banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.88) saturate(0.88);
+    }
+
+    .github-space-banner::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(1, 4, 9, 0.08), transparent 54%, rgba(1, 4, 9, 0.62));
+      content: "";
+      pointer-events: none;
+    }
+
+    .github-banner-label {
+      position: absolute;
+      z-index: 2;
+      bottom: 18px;
+      left: 20px;
+      padding: 6px 10px;
+      border: 1px solid rgba(230, 237, 243, 0.28);
+      border-radius: 6px;
+      color: #e6edf3;
+      background: rgba(13, 17, 23, 0.78);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .github-banner-orbit {
+      position: absolute;
+      z-index: 2;
+      inset: 14% 6% 18% 38%;
+      border: 1px solid rgba(88, 166, 255, 0.48);
+      border-radius: 50%;
+      transform: rotate(-18deg) scaleY(0.58);
+      animation: profile-banner-orbit 18s linear infinite;
+      pointer-events: none;
+    }
+
+    .github-banner-satellite {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid #58a6ff;
+      border-radius: 50%;
+      color: #e6edf3;
+      background: #0d1117;
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.48);
+      font-size: 0.8rem;
+    }
+
+    .github-banner-satellite::before,
+    .github-banner-satellite::after {
+      position: absolute;
+      top: 10px;
+      width: 8px;
+      height: 5px;
+      border: 1px solid #58a6ff;
+      background: #21262d;
+      content: "";
+    }
+
+    .github-banner-satellite::before { left: -9px; }
+    .github-banner-satellite::after { right: -9px; }
+
+    @keyframes profile-banner-orbit {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    .section {
+      border-bottom: 1px solid #21262d;
+    }
+
+    .section-kicker,
+    .section-index {
+      color: #58a6ff;
+    }
+
+    .section-heading h2 {
+      color: #e6edf3;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .section-intro,
+    .about-copy p,
+    .fact-list li,
+    .project-points,
+    .roadmap-note {
+      color: #8b949e;
+    }
+
+    .glass-card,
+    .roadmap-stop {
+      border-color: #30363d;
+      border-radius: 8px;
+      background: #161b22;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .work-card::after,
+    .roadmap-stop::after {
+      display: none;
+    }
+
+    .work-card:hover,
+    .logo-tile:hover {
+      border-color: #58a6ff;
+    }
+
+    .work-icon,
+    .fact-icon {
+      border-color: #30363d;
+      border-radius: 8px;
+      color: #58a6ff;
+      background: #0d1117;
+    }
+
+    .work-card h3,
+    .project-summary h3,
+    .flow-title,
+    .learning-head strong,
+    .roadmap-stop h3 {
+      color: #e6edf3;
+    }
+
+    .tool-badge,
+    .logo-tile,
+    .flow-step {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      background: #161b22;
+    }
+
+    .logo-tile span {
+      color: #c9d1d9;
+    }
+
+    .tool-badge:hover {
+      border-color: #58a6ff;
+      background: #21262d;
+    }
+
+    .project-tag {
+      border-color: #30363d;
+      border-radius: 6px;
+      color: #58a6ff;
+      background: #161b22;
+    }
+
+    .project-points li::before,
+    .flow-step .step-icon,
+    .learning-head span,
+    .roadmap-stop .route-number,
+    .roadmap-stop .route-status {
+      color: #58a6ff;
+    }
+
+    .mission-strip {
+      border-left-color: #58a6ff;
+      border-radius: 0 6px 6px 0;
+      color: #c9d1d9;
+      background: #161b22;
+    }
+
+    .roadmap-track {
+      background: #161b22;
+    }
+
+    .roadmap-track::before {
+      border-top-color: rgba(88, 166, 255, 0.62);
+    }
+
+    .roadmap-satellite {
+      border-color: #58a6ff;
+      border-radius: 6px;
+      color: #e6edf3;
+      background: #0d1117;
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.38);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        gap: 20px;
+        padding-top: 22px;
+      }
+
+      .github-space-banner {
+        min-height: 210px;
+      }
+
+      .github-banner-label {
+        bottom: 10px;
+        left: 10px;
+        font-size: 0.68rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1460,6 +1852,11 @@
       </div>
 
       <div class="cosmos-stage" aria-label="Animated illustration of a rotating galaxy, Earth and satellite">
+        <div class="github-space-banner">
+          <img src="./space-profile-animation.gif" alt="Animated Milky Way galaxy with a bright core, stars, and Earth" />
+          <span class="github-banner-label">✦ MILKY WAY · EARTH ORBIT</span>
+          <span class="github-banner-orbit" aria-hidden="true"><span class="github-banner-satellite">✦</span></span>
+        </div>
         <div class="cosmos-haze"></div>
         <div class="galaxy-wrap" aria-hidden="true">
           <div class="orbit-ring"></div>
