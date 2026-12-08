@@ -1,0 +1,27 @@
+SOHEB BILAL — UPDATED GALAXY PROFILE KIT
+
+IS ZIP MEIN:
+- README.md: GitHub profile ka English text aur badges.
+- index.html: Interactive galaxy page; HTML, CSS, JavaScript sab ek file mein.
+- space-profile-animation.gif: README ka animated galaxy banner.
+- START_HERE.txt: Yeh Roman-Hindi guide; ise GitHub par upload nahi karna.
+
+UPDATED FILES UPLOAD KARNE KE STEPS:
+1. ZIP ko Extract / Unzip karo.
+2. GitHub par apni shaikhshoaib866-cell profile repository kholo.
+3. Plus (+) ya Add file dabao, phir Upload files chuno.
+4. Extract kiye folder se README.md, index.html, aur space-profile-animation.gif select karo. Naam badalne ki zaroorat nahi.
+5. Neeche Commit changes dabao aur dobara confirm karo.
+6. Agar GitHub purani file ko replace karne ka pooche, replace/overwrite confirm karo. Koi error aaye to file rename mat karo; error ka exact message note karo.
+
+INTERACTIVE PAGE:
+README khud JavaScript animation nahi chala sakta. Galaxy, Earth, orbiting satellite, moving roadmap aur toolkit dekhne ke liye repository mein Settings > Pages kholo; Build and deployment mein Deploy from a branch, branch main, folder /(root) select karke Save dabao.
+
+Page ka address:
+https://shaikhshoaib866-cell.github.io/shaikhshoaib866-cell/
+
+CONTACT LINKS:
+README.md aur index.html mein YOUR_INSTAGRAM, YOUR_LINKEDIN, aur YOUR_EMAIL ko apni asli details se badlo; warna un links ko hata sakte ho.
+
+NAAM:
+Code mein SOHEB BILAL likha hai. GitHub par SHOAIB BILAL chahiye to dono files mein SOHEB ko SHOAIB se replace karo.
